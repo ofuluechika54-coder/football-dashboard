@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Match Analytics — Football Analysis & AI Prediction</title>
+<link rel="stylesheet" href="/styles.css">
+<script type="importmap">
+{ "imports": { "@nuancelabs/js-sdk": "https://esm.sh/@nuancelabs/js-sdk@0.40.0" } }
+</script>
+</head>
+<body>
+<div class="shell">
+  <nav class="rail" aria-label="Primary">
+    <div class="rail-logo" title="Match Analytics">⬡</div>
+    <a class="rail-btn active" href="#top" title="Overview">▦</a>
+    <a class="rail-btn" href="#fixtures" title="Fixtures">☰</a>
+    <a class="rail-btn" href="#standings" title="Standings">≣</a>
+    <button class="rail-btn" id="rail-talk" title="Talk with AI">◎</button>
+    <div class="rail-spacer"></div>
+    <div class="rail-btn" id="status-dot" title="Connection status">●</div>
+  </nav>
+
+  <main class="main" id="top">
+    <header class="topbar">
+      <div>
+        <h1>Match Analytics</h1>
+        <p class="sub" id="date-line">Football analysis &amp; AI prediction</p>
+      </div>
+      <div class="top-actions">
+        <span class="pill" id="source-pill">Loading…</span>
+        <button class="btn ghost" id="refresh">↻ Refresh fixtures</button>
+      </div>
+    </header>
+
+    <div class="banner" id="banner" hidden></div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow" id="hero-league">Selected match</p>
+        <h2 id="hero-title">Pick any fixture below</h2>
+        <p class="hero-meta" id="hero-meta">Its prediction, form, injuries and head-to-head load here instantly — any league, not just the Premier League.</p>
+        <div class="prob" id="prob" hidden>
+          <div class="prob-row"><span id="prob-home-name">Home</span><div class="bar"><i id="bar-home"></i></div><b id="prob-home">–</b></div>
+          <div class="prob-row"><span>Draw</span><div class="bar draw"><i id="bar-draw"></i></div><b id="prob-draw">–</b></div>
+          <div class="prob-row"><span id="prob-away-name">Away</span><div class="bar away"><i id="bar-away"></i></div><b id="prob-away">–</b></div>
+          <p class="advice" id="advice"></p>
+        </div>
+        <button class="btn primary" id="hero-talk">Talk with AI about this match</button>
+      </div>
+
+      <div class="avatar-space" id="avatar-space">
+        <video id="avatar-video" autoplay playsinline></video>
+        <audio id="avatar-audio" autoplay></audio>
+        <div class="avatar-placeholder" id="avatar-placeholder">
+          <div class="avatar-orb">◎</div>
+          <p><strong>Nuance Labs AI analyst</strong></p>
+          <p class="muted">Face-to-face video: the AI can see and hear you, and you can share your thoughts on the match.</p>
+        </div>
+        <video id="self-view" autoplay playsinline muted hidden></video>
+        <div class="avatar-controls">
+          <select id="persona" aria-label="Persona">
+            <option value="sam">Sam</option><option value="sonia">Sonia</option><option value="mira">Mira</option>
+          </select>
+          <button class="btn primary" id="talk-start">Start</button>
+          <button class="btn ghost" id="talk-mute" hidden>Mute</button>
+          <button class="btn ghost" id="talk-camera" hidden>Camera off</button>
+          <button class="btn danger" id="talk-end" hidden>Hang up</button>
+        </div>
+        <p class="talk-status" id="talk-status">Camera &amp; microphone permission is asked by your browser when you press Start. HTTPS (or localhost) is required.</p>
+        <div class="transcript" id="transcript" aria-live="polite"></div>
+      </div>
+
+      <div class="hero-stats">
+        <div><b id="stat-fixtures">–</b><span>Fixtures today</span></div>
+        <div><b id="stat-live">–</b><span>Live now</span></div>
+        <div><b id="stat-leagues">–</b><span>Leagues</span></div>
+        <div><b id="stat-budget">–</b><span>API calls left today</span></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card" id="fixtures">
+        <div class="card-head"><h3>Fixtures today</h3>
+          <input id="filter" type="search" placeholder="Filter team or league…" aria-label="Filter fixtures">
+        </div>
+        <div id="fixture-list" class="fixture-list"><p class="muted">Loading fixtures…</p></div>
+      </article>
+
+      <div class="stack">
+        <article class="card">
+          <div class="card-head"><h3>Form &amp; team news</h3></div>
+          <div id="team-news"><p class="muted">Select a match to see form, injuries and head-to-head.</p></div>
+        </article>
+        <article class="card" id="standings">
+          <div class="card-head"><h3>Standings</h3>
+            <select id="league-select" aria-label="League">
+              <option value="39">Premier League</option><option value="140">La Liga</option>
+              <option value="135">Serie A</option><option value="78">Bundesliga</option>
+              <option value="61">Ligue 1</option><option value="2">Champions League</option>
+            </select>
+          </div>
+          <div id="table-wrap"><p class="muted">Loading table…</p></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="foot">Predictions are informed estimates, never certain, and are not betting advice. Data: API-Football. Talking analyst: Nuance Labs.</footer>
+  </main>
+</div>
+
+<button class="fab" id="fab">◎ Talk with AI</button>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

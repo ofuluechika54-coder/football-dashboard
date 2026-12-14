@@ -1,0 +1,9 @@
+{
+  "name": "football-dashboard-self-hosted",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Football Analysis & AI Prediction dashboard with Nuance Labs talking analyst. Zero dependencies.",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.mjs", "dev": "node --env-file=.env server.mjs" }
+}
